@@ -66,5 +66,4 @@ These are constants near the top of `usermod_matrix_clock.cpp`:
 Written with help from Claude (Anthropic).
 
 ## Licence
-
-Add a `LICENSE` file before publishing. Because a usermod is built into WLED firmware, choose a licence compatible with WLED's own (see the WLED repository's `LICENSE`).
+European Union Public License 1.2
