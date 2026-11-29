@@ -1,5 +1,7 @@
 # WLED Matrix Clock usermod
 
+![Matrix Clock running on a 64x64 HUB75 panel](images/matrix-clock.gif)
+
 A [WLED](https://github.com/wled/WLED) usermod for 64x64 HUB75 panels. It adds a 2D effect called **Matrix Clock**: green digital rain with a big HH:MM clock in the middle, plus optional light-sensor auto-brightness.
 
 Developed and tested on WLED 17.0.0-dev with a 64x64 HUB75 panel and an ESP32 WROOM-32 (32-pin) kit, using the `esp32dev_hub75` build environment.
