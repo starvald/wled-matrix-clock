@@ -42,10 +42,15 @@ static void mcResetStream(McStream* m, int idx, int cols, int rows, bool initial
   m->head   = initial ? random(-rows, rows) : -random(2, rows / 2 + 2);
 }
 
+// When set, clock pixels take the same palette colour as the rain in their column
+static const uint32_t* mcCols = nullptr;
+
 static void mcBlock(int x, int y, int s, uint32_t c) {
   for (int j = 0; j < s; j++)
-    for (int i = 0; i < s; i++)
-      SEGMENT.setPixelColorXY(x + i, y + j, c);
+    for (int i = 0; i < s; i++) {
+      uint32_t cc = mcCols ? mcCols[constrain(x + i, 0, MC_MAXW - 1)] : c;
+      SEGMENT.setPixelColorXY(x + i, y + j, cc);
+    }
 }
 
 static void mcDigit(int digit, int x, int y, int s, uint32_t c) {
@@ -115,18 +120,23 @@ static void mode_matrix_clock(void) {
   int bx0 = x0 - 2, bx1 = x0 + clockW + 1, by0 = y0 - 2, by1 = y0 + totalH + 1;
 
   // ---- render rain (dimmed behind the clock) ----
-  uint32_t rainCol = SEGCOLOR(0);
+  // Rain colour per column from the palette (palette "Default" = colour 1, so green stays green)
+  uint32_t colCol[MC_MAXW];
+  for (int x = 0; x < cols; x++)
+    colCol[x] = SEGMENT.color_from_palette((x * 255) / max(1, cols - 1), false, false, 0);
   uint32_t clkCol  = SEGCOLOR(1);
   SEGMENT.fill(BLACK);
   for (int x = 0; x < cols; x++) {
     for (int y = 0; y < rows; y++) {
       uint8_t v = d->buf[x][y];
       if (v < 10) continue;
-      uint32_t c = (v > 235) ? color_blend(rainCol, WHITE, 150) : rainCol;
+      uint32_t c = (v > 235) ? color_blend(colCol[x], WHITE, 150) : colCol[x];
       if (x >= bx0 && x <= bx1 && y >= by0 && y <= by1) v = ((uint16_t)v * SEGMENT.custom1) >> 8;
       SEGMENT.setPixelColorXY(x, y, color_fade(c, v));
     }
   }
+
+  mcCols = colCol;                           // clock uses the same palette as the rain
 
   // ---- draw clock ----
   int x = x0;
@@ -143,10 +153,11 @@ static void mode_matrix_clock(void) {
   x += 3 * s + g;
   mcDigit(mm % 10, x, y0, s, clkCol);
 
+  mcCols = nullptr;
   return;
 }
 static const char _data_FX_MODE_MATRIX_CLOCK[] PROGMEM =
-  "Matrix Clock@Speed,Trail length,Rain dim behind clock,Clock Y,Clock X;Rain,Clock;;2d;sx=140,ix=200,c1=60,c2=128,c3=16";
+  "Matrix Clock@Speed,Trail length,Rain dim behind clock,Clock Y,Clock X;Rain and clock;!;2d;sx=140,ix=200,c1=60,c2=128,c3=16";
 
 static const char _mcName[] PROGMEM = "MatrixClock";
 

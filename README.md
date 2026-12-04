@@ -1,7 +1,5 @@
 # WLED Matrix Clock usermod
 
-![Matrix Clock running on a 64x64 HUB75 panel](images/matrix-clock.gif)
-
 A [WLED](https://github.com/wled/WLED) usermod for 64x64 HUB75 panels. It adds a 2D effect called **Matrix Clock**: green digital rain with a big HH:MM clock in the middle, plus optional light-sensor auto-brightness.
 
 Developed and tested on WLED 17.0.0-dev with a 64x64 HUB75 panel and an ESP32 WROOM-32 (32-pin) kit, using the `esp32dev_hub75` build environment.
@@ -12,7 +10,7 @@ Developed and tested on WLED 17.0.0-dev with a 64x64 HUB75 panel and an ESP32 WR
 - **Digital clock** (HH:MM, blinking colon) drawn on top. The rain dims behind the digits so they stay readable. 12/24 hour follows WLED's AM/PM setting.
 - **Smooth animation:** drops never skip rows. Raise WLED's target FPS (Settings -> LED Preferences) to make the rain faster.
 - **Auto-brightness from an LDR** (optional), smoothed so it doesn't flicker, with a live raw reading in the Info panel for calibration.
-- Effect sliders: **Speed**, **Trail length**, **Rain dim behind clock**, **Clock Y** and **Clock X** (move the clock around the panel; the defaults centre it). Colour 1 is the rain, colour 2 is the clock.
+- Effect sliders: **Speed**, **Trail length**, **Rain dim behind clock**, **Clock Y** and **Clock X** (move the clock around the panel; the defaults centre it). The rain and the clock both take their colours from the selected palette (palette "Default" uses colour 1).
 
 ## Install
 
@@ -30,7 +28,7 @@ Developed and tested on WLED 17.0.0-dev with a 64x64 HUB75 panel and an ESP32 WR
 1. **Settings -> LED Preferences:** HUB75, set the panel size and GPIO pins for your board.
 2. **Settings -> 2D Configuration:** enable the matrix, 64x64.
 3. **Settings -> Time & Macros:** enable NTP and set your time zone. The clock shows 00:00 until the time syncs.
-4. On the **Colors** tab pick the **Matrix Clock** effect. Set colour 1 to green (rain) and colour 2 to white (clock).
+4. On the **Colors** tab pick the **Matrix Clock** effect. Set colour 1 to green; with the Default palette both the rain and the clock use it.
 5. Save it as a preset and set it as the boot preset so it comes back after a power cut.
 
 If the image is rotated or mirrored, use the segment's **Transpose**, **Mirror** and **Reverse** options.
@@ -68,4 +66,5 @@ These are constants near the top of `usermod_matrix_clock.cpp`:
 Written with help from Claude (Anthropic).
 
 ## Licence
-European Union Public License 1.2
+
+Add a `LICENSE` file before publishing. Because a usermod is built into WLED firmware, choose a licence compatible with WLED's own (see the WLED repository's `LICENSE`).
